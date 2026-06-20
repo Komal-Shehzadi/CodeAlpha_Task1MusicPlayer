@@ -1,0 +1,316 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: radial-gradient(circle at top,#0f2027,#203a43,#2c5364);
+overflow-x:hidden;
+padding:20px;
+position:relative;
+isolation:isolate;
+}
+
+/* =========================
+BACKGROUND LAYER FIX
+========================= */
+
+.bg-icons{
+position:fixed;
+inset:0;
+overflow:hidden;
+z-index:0;
+pointer-events:none;
+}
+
+/* BASE ICONS (BACK LAYER) */
+.bg-icons i{
+position:absolute;
+font-size:60px;
+color:rgba(255,255,255,0.10);
+text-shadow:0 0 18px rgba(29,185,84,0.12);
+animation:floatSoft 22s ease-in-out infinite;
+filter:blur(0.3px);
+opacity:0.7;
+}
+
+/* BACK LAYER POSITIONS */
+.bg-icons i:nth-of-type(3){top:70%;left:20%;animation-duration:26s;}
+.bg-icons i:nth-of-type(4){top:55%;left:60%;animation-duration:30s;}
+.bg-icons i:nth-of-type(5){top:80%;left:75%;animation-duration:24s;}
+.bg-icons i:nth-of-type(6){top:35%;left:45%;animation-duration:28s;}
+
+/* =========================
+TOP LAYER ICONS
+========================= */
+
+.bg-icons i.top{
+font-size:70px;
+color:rgba(255, 255, 255, 0.801);
+text-shadow:0 0 30px rgba(29,185,84,0.25);
+filter:blur(0px);
+opacity:0.9;
+animation:floatStrong 16s ease-in-out infinite;
+z-index:1;
+}
+
+/* TOP ICON POSITIONS */
+.bg-icons i.top:nth-of-type(1){
+top:15%;
+left:20%;
+}
+
+.bg-icons i.top:nth-of-type(2){
+top:25%;
+left:75%;
+}
+
+/* =========================
+MAIN LAYOUT
+========================= */
+
+.container{
+width:100%;
+max-width:1200px;
+display:grid;
+grid-template-columns:1fr 350px;
+gap:25px;
+align-items:start;
+position:relative;
+z-index:10;
+}
+.player, .playlist{
+position:relative;
+z-index:10;
+}
+/* PLAYER CARD */
+.player{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+border-radius:20px;
+padding:25px;
+text-align:center;
+color:white;
+box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+
+/* IMAGE */
+.player img{
+width:100%;
+max-width:260px;
+aspect-ratio:1/1;
+border-radius:18px;
+object-fit:cover;
+margin:15px auto;
+transition:0.3s;
+}
+
+.player img:hover{
+transform:scale(1.03);
+}
+
+/* TEXT */
+#title{
+font-size:clamp(18px, 2vw, 26px);
+margin-top:10px;
+}
+
+#artist{
+font-size:clamp(14px, 1.5vw, 18px);
+opacity:0.8;
+}
+
+/* TIME */
+.time-container{
+display:flex;
+align-items:center;
+gap:10px;
+margin-top:18px;
+flex-wrap:wrap;
+}
+
+#progress{
+flex:1;
+min-width:120px;
+}
+
+/* CONTROLS */
+.controls{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+margin-top:18px;
+}
+
+.controls button{
+border:none;
+width:50px;
+height:50px;
+border-radius:50%;
+cursor:pointer;
+background:rgba(255,255,255,0.1);
+color:white;
+transition:0.25s;
+flex-shrink:0;
+}
+
+.controls button:hover{
+transform:scale(1.08);
+background:#1db954;
+}
+
+/* VOLUME */
+.volume-wrapper{
+position:relative;
+}
+
+.volume-box{
+position:absolute;
+bottom:60px;
+right:0;
+background:rgba(0,0,0,0.85);
+padding:10px;
+border-radius:10px;
+display:none;
+flex-direction:column;
+gap:5px;
+width:130px;
+z-index:10;
+}
+
+/* PLAYLIST */
+.playlist{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+border-radius:20px;
+padding:20px;
+color:white;
+max-height:80vh;
+overflow-y:auto;
+position:relative;
+z-index:2;
+}
+.playlist h2{
+    padding-bottom: 10px;
+}
+.playlist ul{
+list-style:none;
+}
+
+.playlist li{
+display:flex;
+align-items:center;
+gap:10px;
+padding:10px;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+font-size:14px;
+}
+
+.playlist li:hover{
+background:rgba(255,255,255,0.1);
+}
+
+.playlist img{
+width:40px;
+height:40px;
+border-radius:8px;
+object-fit:cover;
+}
+
+.active-song{
+background:#1db954 !important;
+}
+
+/* =========================
+TABLET
+========================= */
+@media(max-width:900px){
+
+.container{
+grid-template-columns:1fr;
+gap:15px;
+}
+
+.player{order:1;}
+.playlist{order:2;}
+
+.controls button{
+width:45px;
+height:45px;
+}
+}
+
+/* =========================
+MOBILE
+========================= */
+@media(max-width:600px){
+
+body{
+padding:10px;
+}
+
+.player{
+padding:18px;
+}
+
+.player img{
+max-width:200px;
+}
+
+#title{
+font-size:18px;
+}
+
+#artist{
+font-size:13px;
+}
+
+#progress{
+min-width:80px;
+}
+}
+
+/* =========================
+SMALL PHONES
+========================= */
+@media(max-width:400px){
+
+.controls button{
+width:40px;
+height:40px;
+font-size:14px;
+}
+
+.playlist li{
+font-size:13px;
+}
+
+.volume-box{
+right:-20px;
+}
+}
+
+/* =========================
+ANIMATIONS
+========================= */
+
+@keyframes floatSoft{
+0%{transform:translateY(0) translateX(0) scale(1);}
+50%{transform:translateY(-60px) translateX(10px) scale(1.05);}
+100%{transform:translateY(0) translateX(0) scale(1);}
+}
+
+@keyframes floatStrong{
+0%{transform:translateY(0) scale(1);}
+50%{transform:translateY(-90px) scale(1.15);}
+100%{transform:translateY(0) scale(1);}
+}

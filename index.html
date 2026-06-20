@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Music Player</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<!-- floating bg icons -->
+<div class="bg-icons">
+
+    <!-- TOP LAYER (more visible / above feel) -->
+    <i class="fas fa-music top"></i>
+    <i class="fas fa-headphones top"></i>
+
+    <!-- BACK LAYER -->
+    <i class="fas fa-play"></i>
+    <i class="fas fa-guitar"></i>
+    <i class="fas fa-compact-disc"></i>
+    <i class="fas fa-wave-square"></i>
+
+</div>
+
+<div class="container">
+
+    <div class="player">
+
+        <span><b>Internship Task 2 (Front-end Developer)</b></span>
+        <h1>Luxury Music Player</h1>
+        <p>Created by Komal Shehzadi</p>
+        <img id="cover" src="" alt="cover">
+
+        <h2 id="title"></h2>
+        <h3 id="artist"></h3>
+
+        <div class="time-container">
+            <span id="current-time">0:00</span>
+            <input type="range" id="progress" value="0">
+            <span id="duration">0:00</span>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="controls">
+
+            <button id="shuffleBtn"><i class="fas fa-random"></i></button>
+
+            <button id="prev"><i class="fas fa-backward"></i></button>
+
+            <button id="play"><i class="fas fa-play"></i></button>
+
+            <button id="next"><i class="fas fa-forward"></i></button>
+
+            <button id="repeatBtn"><i class="fas fa-redo"></i></button>
+
+            <!-- YouTube style volume -->
+            <div class="volume-wrapper">
+                <button id="volumeBtn"><i class="fas fa-volume-up"></i></button>
+
+                <div class="volume-box" id="volumeBox">
+                    <span id="volText">Volume</span>
+                    <input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+                </div>
+            </div>
+
+        </div>
+
+        <audio id="audio"></audio>
+
+    </div>
+
+    <div class="playlist">
+        <h2>Playlist</h2>
+        <ul id="playlist"></ul>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
